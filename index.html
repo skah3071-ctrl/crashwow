@@ -158,7 +158,6 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'meshoptimizer';
 
-// --- Vehicle Specifications ---
 const CAR_SPECS = {
   golf:   { name: 'VW Golf GTI Mk7',      length: 4.27, width: 1.80, height: 1.44, color: 0xdc2626, accel: 26, topSpeed: 215, turn: 2.3, grip: 0.94, engineFreq: 68, rideHeight: 0.34 },
   gt3:    { name: 'Porsche 911 GT3 RS',   length: 4.55, width: 1.90, height: 1.29, color: 0xeab308, accel: 36, topSpeed: 285, turn: 2.6, grip: 0.97, engineFreq: 95, rideHeight: 0.28 },
@@ -168,7 +167,6 @@ const CAR_SPECS = {
   kei:    { name: 'Kei Mini Truck',       length: 3.40, width: 1.48, height: 1.72, color: 0xf8fafc, accel: 17, topSpeed: 132, turn: 2.5, grip: 0.88, engineFreq: 82, rideHeight: 0.36 }
 };
 
-// --- Scene, Renderer, Camera ---
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x87ceeb);
 scene.fog = new THREE.FogExp2(0x87ceeb, 0.0028);
@@ -180,3 +178,8 @@ const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'hi
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
 renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+
+
